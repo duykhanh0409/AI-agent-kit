@@ -1,0 +1,31 @@
+{
+  "name": "tpp-mobile-agentic-kit",
+  "version": "2.2.0",
+  "description": "Universal mobile agentic kit for Claude Code, Codex CLI, and Google Antigravity - iOS & Android support",
+  "main": "index.js",
+  "bin": {
+    "tpp-mobile-agentic-kit-install": "bin/install.cjs",
+    "tpp-mobile-agentic-kit-uninstall": "bin/uninstall.cjs"
+  },
+  "scripts": {
+    "test": "bash tests/test-structure.sh && bash tests/test-hooks.sh && bash tests/test-skills.sh && bash tests/test-commands.sh && bash tests/test-installer.sh",
+    "test:structure": "bash tests/test-structure.sh",
+    "test:hooks": "bash tests/test-hooks.sh",
+    "test:skills": "bash tests/test-skills.sh",
+    "test:commands": "bash tests/test-commands.sh",
+    "test:installer": "bash tests/test-installer.sh",
+    "postinstall": "node ./bin/install.cjs",
+    "preuninstall": "node ./bin/uninstall.cjs",
+    "docs": "node bin/docs.cjs"
+  },
+  "keywords": ["claudekit", "ios", "android", "swift", "kotlin", "xcode", "android-studio", "claude", "claude-code", "codex", "antigravity", "mobile"],
+  "author": "TruckerPath Mobile Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/truckerpath/tpp-mobile-agentic-kit.git"
+  }
+}

@@ -1,0 +1,20 @@
+stages:
+  - test
+  - publish
+
+test:
+  stage: test
+  image: node:18
+  script:
+    - bash tests/test-hooks.sh
+    - bash tests/test-skills.sh
+    - bash tests/test-commands.sh
+
+publish:
+  stage: publish
+  image: node:18
+  only:
+    - tags
+  script:
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+    - npm publish

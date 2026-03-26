@@ -1,0 +1,13 @@
+node_modules/
+site/node_modules/
+site/.next/
+site/out/
+.DS_Store
+*.log
+
+src/platform/claude/hooks/lib/colors.cjs
+
+src/platform/claude/hooks/lib/config-counter.cjs
+
+src/platform/claude/hooks/lib/transcript-parser.cjs
+repomix-output.*

@@ -1,0 +1,64 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "startup|resume|clear|compact",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/session-init.cjs" },
+        { "type": "command", "command": "node $HOME/.claude/hooks/xcode-project-detector.cjs" }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "matcher": "*",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/subagent-init.cjs" },
+        { "type": "command", "command": "node $HOME/.claude/hooks/build-config-injector.cjs" }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/dev-rules-reminder.cjs" },
+        { "type": "command", "command": "node $HOME/.claude/hooks/usage-context-awareness.cjs", "timeout": 30 }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Write",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/descriptive-name.cjs" }
+      ]
+    },
+    {
+      "matcher": "Bash|Glob|Grep|Read|Edit|Write",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/scout-block.cjs" },
+        { "type": "command", "command": "node $HOME/.claude/hooks/privacy-block.cjs" }
+      ]
+    },
+    {
+      "matcher": "Bash",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/signing-guard.cjs" }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Edit|Write|MultiEdit",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/post-edit-simplify-reminder.cjs" },
+        { "type": "command", "command": "node $HOME/.claude/hooks/swift-lint-reminder.cjs" }
+      ]
+    },
+    {
+      "matcher": "*",
+      "hooks": [
+        { "type": "command", "command": "node $HOME/.claude/hooks/usage-context-awareness.cjs" }
+      ]
+    }
+  ]
+}

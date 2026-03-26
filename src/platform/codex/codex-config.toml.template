@@ -1,0 +1,158 @@
+# tpp-mobile-agentic-kit Codex CLI Configuration
+# Copy to ~/.codex/config.toml and adjust paths
+#:schema https://developers.openai.com/codex/config-schema.json
+
+# Model settings
+model = "gpt-4o"
+model_context_window = 128000
+
+# Sandbox settings
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# Features
+unified_exec = true
+shell_tool = true
+web_search = true
+
+# =====================================
+# Mobile Skills Configuration
+# =====================================
+# Each skill folder must contain SKILL.md
+# Invoke with $skill-name or let Codex auto-detect
+
+[[skills.config]]
+path = "~/.codex/skills/xcode-build"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ios-architecture"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ios-testing"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/swift-patterns"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/swiftui-components"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/uikit-patterns"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/spm-management"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/cocoapods-management"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/core-data-realm"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/networking-layer"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ios-security"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/accessibility"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/app-store-submission"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/fastlane-automation"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ios-debugging"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ui-ux-pro-max"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/ios-ck-help"
+enabled = true
+
+# =====================================
+# Android Skills Configuration
+# =====================================
+
+[[skills.config]]
+path = "~/.codex/skills/android-architecture"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/android-testing"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/android-debugging"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/android-security"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/gradle-management"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/jetpack-compose-components"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/android-xml-layouts"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/google-play-submission"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/kotlin-patterns"
+enabled = true
+
+[[skills.config]]
+path = "~/.codex/skills/room-database"
+enabled = true
+
+# =====================================
+# Profiles for Mobile Development
+# =====================================
+
+[profiles.planner]
+model = "gpt-4o"
+sandbox_mode = "read-only"
+approval_policy = "never"
+
+[profiles.developer]
+model = "gpt-4o"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[profiles.tester]
+model = "gpt-4o"
+sandbox_mode = "read-only"
+approval_policy = "never"
+
+[profiles.code-reviewer]
+model = "gpt-4o"
+sandbox_mode = "read-only"
+approval_policy = "never"

@@ -1,0 +1,22 @@
+name: Test
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Test hooks syntax
+        run: bash tests/test-hooks.sh
+      - name: Test skills
+        run: bash tests/test-skills.sh
+      - name: Test commands
+        run: bash tests/test-commands.sh
+      - name: Lint all CJS scripts
+        run: |
+          for script in src/hooks/*.cjs src/scripts/*.cjs bin/*.cjs; do
+            [ -f "$script" ] && node --check "$script"
+          done
