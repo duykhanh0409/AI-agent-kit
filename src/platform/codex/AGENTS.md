@@ -10,7 +10,7 @@
 Activate skills with `$skill-name` syntax or let Codex auto-select:
 - **iOS**: xcode-build, ios-architecture, ios-testing, swift-patterns, swiftui-components, uikit-patterns, spm-management, cocoapods-management, core-data-realm, networking-layer, ios-security, accessibility, app-store-submission, fastlane-automation, ios-debugging
 - **Android**: android-architecture, android-testing, android-debugging, android-security, gradle-management, jetpack-compose-components, android-xml-layouts, google-play-submission, kotlin-patterns, room-database
-- **Shared**: brainstorm, skill-creator, ui-ux-pro-max
+- **Shared**: brainstorm, skill-creator, ui-ux-pro-max, ai-red-team
 
 **Skill invocation:** `$xcode-build` or describe the task and Codex will route automatically.
 
@@ -21,7 +21,13 @@ codex exec --profile planner "Create implementation plan"
 codex exec --profile developer "Implement the feature"
 codex exec --profile tester "Run unit tests"
 codex exec --profile code-reviewer "Review the changes"
+codex exec --profile ai-red-teamer "Review /cook for prompt and tool risks"
 ```
+
+## Agentic Assurance
+- Risk policy: `~/.codex/rules/agentic-risk-policy.md`
+- Harness runtime: `agentic-harness dry-run cook "task"` for local workflow dry-runs and audit artifacts
+- Red team focus: prompt injection, context poisoning, tool/MCP abuse, multi-agent drift, data leakage, unsafe autonomy
 
 ## Principles
 YAGNI, KISS, DRY. Keep files <200 lines. Use kebab-case for file names.

@@ -5,15 +5,29 @@
   "main": "index.js",
   "bin": {
     "tpp-mobile-agentic-kit-install": "bin/install.cjs",
-    "tpp-mobile-agentic-kit-uninstall": "bin/uninstall.cjs"
+    "tpp-mobile-agentic-kit-uninstall": "bin/uninstall.cjs",
+    "agentic-kit-export-copilot-skill": "bin/export-copilot-skill.cjs",
+    "agentic-kit-export-copilot-harness": "bin/export-copilot-harness.cjs",
+    "agentic-harness": "src/harness/cli.cjs"
   },
   "scripts": {
-    "test": "bash tests/test-structure.sh && bash tests/test-hooks.sh && bash tests/test-skills.sh && bash tests/test-commands.sh && bash tests/test-installer.sh",
+    "test": "bash tests/test-structure.sh && bash tests/test-hooks.sh && bash tests/test-skills.sh && bash tests/test-commands.sh && bash tests/test-installer.sh && bash tests/test-harness.sh && bash tests/test-copilot-skill.sh",
     "test:structure": "bash tests/test-structure.sh",
     "test:hooks": "bash tests/test-hooks.sh",
     "test:skills": "bash tests/test-skills.sh",
     "test:commands": "bash tests/test-commands.sh",
     "test:installer": "bash tests/test-installer.sh",
+    "test:harness": "bash tests/test-harness.sh",
+    "test:copilot-skill": "bash tests/test-copilot-skill.sh",
+    "export:copilot-skill": "node bin/export-copilot-skill.cjs",
+    "export:copilot-skill:project": "node bin/export-copilot-skill.cjs --project",
+    "export:copilot-skill:user": "node bin/export-copilot-skill.cjs --user",
+    "export:copilot-skills:user": "node bin/export-copilot-skill.cjs --user --pack all",
+    "export:copilot-skills:project": "node bin/export-copilot-skill.cjs --project --pack all",
+    "export:copilot-skills:ios:user": "node bin/export-copilot-skill.cjs --user --pack ios",
+    "export:copilot-skills:ios:project": "node bin/export-copilot-skill.cjs --project --pack ios",
+    "export:copilot-harness:project": "node bin/export-copilot-harness.cjs --project --skills-pack ios",
+    "export:copilot-harness:user": "node bin/export-copilot-harness.cjs --user --skills-pack ios",
     "postinstall": "node ./bin/install.cjs",
     "preuninstall": "node ./bin/uninstall.cjs",
     "docs": "node bin/docs.cjs"

@@ -4,7 +4,7 @@ set -e
 echo "=== Testing Shared Skills ==="
 
 SHARED_SKILLS=(
-  brainstorm skill-creator find-skills
+  brainstorm skill-creator find-skills ai-red-team
 )
 
 for skill in "${SHARED_SKILLS[@]}"; do

@@ -2,8 +2,10 @@ node_modules/
 site/node_modules/
 site/.next/
 site/out/
+dist/
 .DS_Store
 *.log
+.agentic/
 
 src/platform/claude/hooks/lib/colors.cjs
 

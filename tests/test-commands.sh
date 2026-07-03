@@ -13,6 +13,7 @@ SHARED_COMMANDS=(
   scout scout-ext debug ask watzup
   coding-level
   journal
+  redteam redteam-agent redteam-prompt redteam-mcp redteam-report
 )
 
 for cmd in "${SHARED_COMMANDS[@]}"; do

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agentic Harness Run State",
+  "type": "object",
+  "required": ["workflow", "mode", "status", "runDir", "steps"],
+  "properties": {
+    "workflow": { "type": "string" },
+    "description": { "type": "string" },
+    "mode": { "type": "string", "enum": ["dry-run", "run"] },
+    "status": { "type": "string" },
+    "input": { "type": "string" },
+    "runDir": { "type": "string" },
+    "steps": { "type": "array" },
+    "startedAt": { "type": "string" },
+    "finishedAt": { "type": "string" }
+  }
+}

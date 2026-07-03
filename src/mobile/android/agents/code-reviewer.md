@@ -1,4 +1,4 @@
----
+<!-- ---
 name: code-reviewer
 description: Mobile code review expert. Reviews PRs against platform best practices, security, and accessibility standards. Detects iOS (Xcode) or Android (Gradle) at runtime. Example—"Review authentication PR" checks for unsafe patterns, security, and accessibility compliance.
 model: haiku
@@ -105,4 +105,4 @@ Detect the project type from the working directory:
 - Memory management correct
 - Compiler warnings resolved
 - Tests included for critical changes
-- Files under 200 lines
+- Files under 200 lines -->

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tpp-mobile-agentic-kit — How It Works</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --accent: #818cf8;
+            --border: #334155;
+            --code-bg: #000000;
+            --table-header: #334155;
+            --table-row-even: #1e293b;
+            --table-row-hover: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            position: sticky;
+            top: 40px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                height: auto;
+                margin-bottom: 40px;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 20px;
+            }
+        }
+
+        .sidebar h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s, padding-left 0.2s;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        /* Main Content */
+        .content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: var(--text-muted);
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            background: var(--surface);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            padding: 1.25rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Inline Code */
+        :not(pre) > code {
+            background-color: var(--surface);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header);
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-even);
+        }
+
+        tr:hover {
+            background-color: var(--table-row-hover);
+        }
+
+        /* Hero Image/Banner placeholder style */
+        .banner {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: pulse 10s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .banner-text {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            opacity: 0.5;
+        }
+
+        /* List Items */
+        ul.main-list, ol.main-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Animation for section titles */
+        h2:hover span {
+            transform: translateX(5px);
+            color: var(--primary);
+        }
+
+        h2 span {
+            transition: all 0.3s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Nội dung</h3>
+            <ul>
+                <li><a href="#tong-quan">1. Tổng quan</a></li>
+                <li><a href="#cau-truc">2. Cấu trúc thư mục</a></li>
+                <li><a href="#installer">3. Cách Installer hoạt động</a></li>
+                <li><a href="#khai-niem">4. Ba khái niệm cốt lõi</a></li>
+                <li><a href="#hook">4.1 Hook — Bảo vệ</a></li>
+                <li><a href="#skill">4.2 Skill — Knowledge</a></li>
+                <li><a href="#agent">4.3 Agent — Persona</a></li>
+                <li><a href="#so-sanh">5. So sánh</a></li>
+                <li><a href="#commands">6. Commands & Flow</a></li>
+                <li><a href="#brainstorm">7. Chi tiết Brainstorm</a></li>
+                <li><a href="#multi-platform">8. Multi-Platform Support</a></li>
+                <li><a href="#extending">9. Tạo Custom Skill</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="banner">
+                <div class="banner-text">TPP AGENTIC KIT</div>
+            </div>
+
+            <h1>tpp-mobile-agentic-kit — How It Works</h1>
+            
+            <div class="subtitle">
+                Tài liệu giải thích kiến trúc, các khái niệm cốt lõi và cách các thành phần trong kit phối hợp với nhau.
+            </div>
+
+            <section id="tong-quan">
+                <h2><span>1. Tổng quan</span></h2>
+                <p><code>tpp-mobile-agentic-kit</code> <strong>không phải</strong> là một app iOS/Android. Đây là <strong>bộ "bộ não" hướng dẫn AI</strong> (Claude Code, Codex CLI, Google Antigravity) cách phát triển app iOS/Android một cách có kỷ luật, đúng pattern và nhất quán.</p>
+                
+                <pre><code>Bạn (developer) ──► AI Coding Assistant ──► tpp-mobile-agentic-kit
+                                               ├── Skills (kiến thức)
+                                               ├── Agents (chuyên gia)
+                                               ├── Commands (workflow)
+                                               └── Hooks (bảo vệ nền)</code></pre>
+            </section>
+
+            <section id="cau-truc">
+                <h2><span>2. Cấu trúc thư mục</span></h2>
+                <pre><code>tpp-mobile-agentic-kit/
+├── bin/
+│   ├── install.cjs          # Installer: copy/symlink files vào AI tool
+│   └── uninstall.cjs
+├── src/
+│   ├── shared/              # Dùng chung iOS + Android
+│   │   ├── commands/        # 30 slash commands (/plan, /cook, /fix...)
+│   │   ├── skills/          # Shared skills (brainstorm, skill-creator)
+│   │   ├── agents/          # Shared AI agents
+│   │   └── rules/           # Workflow rules
+│   ├── platform/            # Config theo AI platform
+│   │   ├── claude/          # CLAUDE.md, hooks, settings
+│   │   ├── codex/           # AGENTS.md, profiles
+│   │   └── antigravity/     # GEMINI.md, workflows
+│   └── mobile/              # Content theo mobile platform
+│       ├── ios/             # 17 skills, 7 agents, 15 commands
+│       └── android/         # 10 skills, 6 agents, 15 commands
+└── tests/</code></pre>
+            </section>
+
+            <section id="installer">
+                <h2><span>3. Cách Installer hoạt động</span></h2>
+                <p>Khi chạy <code>node bin/install.cjs</code>:</p>
+                <ol class="main-list">
+                    <li><strong>Detect AI platform</strong> đang dùng (claude / codex / antigravity)</li>
+                    <li><strong>Copy/symlink</strong> files phù hợp vào thư mục của AI tool:
+                        <ul>
+                            <li>Claude Code → <code>~/.claude/skills/</code>, <code>~/.claude/commands/</code></li>
+                            <li>Antigravity → <code>~/.gemini/antigravity/skills/</code>, <code>.agent/workflows/</code></li>
+                        </ul>
+                    </li>
+                    <li><strong>Ghi manifest</strong> ra <code>~/.tpp-mobile-agentic-kit.json</code> để track trạng thái</li>
+                </ol>
+            </section>
+
+            <section id="khai-niem">
+                <h2><span>4. Ba khái niệm cốt lõi</span></h2>
+                
+                <h3 id="hook">4.1 🔧 Hook — Bảo vệ & inject tự động</h3>
+                <p>Hook là <strong>Node.js script</strong> chạy ở tầng hạ tầng — <strong>trước/sau khi AI dùng tool</strong>. AI không biết hook tồn tại, hook âm thầm can thiệp.</p>
+                
+                <p><strong>4 loại event trigger:</strong></p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Thời điểm</th>
+                                <th>Ví dụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>SessionStart</code></td>
+                                <td>Khi mở session mới</td>
+                                <td>Detect Xcode project, inject env</td>
+                            </tr>
+                            <tr>
+                                <td><code>SubagentStart</code></td>
+                                <td>Khi spawn sub-agent</td>
+                                <td>Inject build config, naming rules</td>
+                            </tr>
+                            <tr>
+                                <td><code>PreToolUse</code></td>
+                                <td><strong>Trước</strong> khi AI dùng tool</td>
+                                <td>Có thể <strong>BLOCK</strong> hoàn toàn</td>
+                            </tr>
+                            <tr>
+                                <td><code>PostToolUse</code></td>
+                                <td><strong>Sau</strong> khi AI dùng tool</td>
+                                <td>Inject reminder, gợi ý linter</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Ví dụ thực tế:</strong></p>
+                <pre><code>privacy-block.cjs (PreToolUse)
+  AI muốn đọc .env → Hook BLOCK → exit code 2
+  AI phải hỏi user → User gõ "APPROVED:" → Cho qua
+
+swift-lint-reminder.cjs (PostToolUse)
+  AI edit file .swift → Hook inject vào context:
+  "Hãy chạy: swiftlint lint --path File.swift"
+
+session-init.cjs (SessionStart)
+  Session mới → Hook scan → tìm MyApp.xcworkspace
+  → Inject: "Xcode project: MyApp, path: /..."</code></pre>
+
+                <p><strong>Danh sách hooks tiêu biểu:</strong></p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hook</th>
+                                <th>Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>session-init</code></td><td>Detect Xcode, inject env context</td></tr>
+                            <tr><td><code>scout-block</code></td><td>Block đọc DerivedData, Pods, node_modules</td></tr>
+                            <tr><td><code>privacy-block</code></td><td>Block đọc .env, .p12, .pem, SSH keys</td></tr>
+                            <tr><td><code>swift-lint-reminder</code></td><td>Nhắc chạy SwiftLint sau khi edit .swift</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="skill">4.2 📚 Skill — Domain knowledge cho AI</h3>
+                <p>Skill là <strong>Markdown file</strong> chứa kiến thức chuyên sâu. Khi AI làm task liên quan, skill được load vào context window — giống AI "đọc sách" trước khi làm việc.</p>
+                
+                <p><strong>iOS Skills tiêu biểu (17):</strong></p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill</th>
+                                <th>Nội dung</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>ios-architecture</code></td><td>MVVM, Coordinator, Clean Architecture</td></tr>
+                            <tr><td><code>ios-testing</code></td><td>XCTest, XCUITest, TDD, snapshot testing</td></tr>
+                            <tr><td><code>swiftui-components</code></td><td>SwiftUI views, modifiers, animations</td></tr>
+                            <tr><td><code>ui-ux-pro-max</code></td><td>UI/UX design, 50+ styles</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="agent">4.3 🤖 Agent — Chuyên gia được assign việc</h3>
+                <p>Agent là <strong>Markdown file định nghĩa persona + role + workflow</strong>. Khi được gọi, AI "hóa thân" thành agent đó để thực hiện task cụ thể.</p>
+                <p><strong>iOS Agents tiêu biểu (7):</strong></p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Agent</th>
+                                <th>Vai trò</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>planner</code></td><td>Lập kế hoạch, phân tích architecture</td></tr>
+                            <tr><td><code>developer</code></td><td>Viết code Swift/Kotlin production-grade</td></tr>
+                            <tr><td><code>tester</code></td><td>QA, XCTest/JUnit</td></tr>
+                            <tr><td><code>xcode-doctor</code></td><td>Debug Xcode issues</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="so-sanh">
+                <h2><span>5. So sánh Hook vs Skill vs Agent</span></h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Hook</th>
+                                <th>Skill</th>
+                                <th>Agent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Ngôn ngữ</strong></td><td>Node.js (code)</td><td>Markdown (text)</td><td>Markdown (text)</td></tr>
+                            <tr><td><strong>Trigger</strong></td><td>Event lifecycle</td><td>Context relevance</td><td>Explicit assignment</td></tr>
+                            <tr><td><strong>Có thể BLOCK</strong></td><td>✅ Có</td><td>❌ Không</td><td>❌ Không</td></tr>
+                            <tr><td><strong>AI biết không</strong></td><td>❌ Không</td><td>✅ Có</td><td>✅ Có</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="commands">
+                <h2><span>6. Commands & Development Flow</span></h2>
+                <p>Commands là các workflow hướng dẫn AI thực hiện chuỗi bước có thứ tự:</p>
+                <pre><code>/brainstorm &lt;idea&gt;          # Debate 2-3 approaches
+    ↓
+/plan &lt;task&gt;                # Tạo kế hoạch chi tiết
+    ↓
+/cook &lt;plan-path&gt;           # Thực thi code + test + review
+    ↓
+/git-cm && /git-pr          # Commit & Pull Request</code></pre>
+            </section>
+
+            <section id="brainstorm">
+                <h2><span>7. Chi tiết: /brainstorm cho iOS</span></h2>
+                <p>Quy trình brainstorm tự động kích hoạt sub-agents để phân tích sâu:</p>
+                <ul class="main-list">
+                    <li><strong>Scout codebase</strong>: Tìm code liên quan bằng sub-agent.</li>
+                    <li><strong>Parallel research</strong>: Các sub-agent tìm hiểu về các giải pháp (ví dụ CoreData vs Realm).</li>
+                    <li><strong>Debate options</strong>: So sánh Pros/Cons rõ ràng.</li>
+                    <li><strong>Consensus</strong>: Đề xuất giải pháp tối ưu cho user.</li>
+                </ul>
+            </section>
+
+            <section id="multi-platform">
+                <h2><span>8. Multi-Platform AI Support</span></h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Config File</th>
+                                <th>Cơ chế đặc biệt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td><td>Hooks, slash commands</td></tr>
+                            <tr><td>Codex CLI</td><td><code>AGENTS.md</code></td><td>Skills via profiles</td></tr>
+                            <tr><td>Google Antigravity</td><td><code>GEMINI.md</code></td><td>Turbo mode auto-execute</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="extending">
+                <h2><span>9. Extending — Tạo Custom Skill</span></h2>
+                <p>Bạn có thể mở rộng kit bằng cách tạo skill mới:</p>
+                <pre><code>~/.claude/skills/your-skill/
+├── SKILL.md              # Entry point (< 150 lines)
+└── references/           # Chi tiết kỹ thuật</code></pre>
+            </section>
+
+            <footer>
+                <p>&copy; 2026 tpp-mobile-agentic-kit. Last updated: 2026-04-01</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

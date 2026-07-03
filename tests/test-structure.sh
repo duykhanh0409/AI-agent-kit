@@ -10,9 +10,16 @@ dirs=(
   "src/shared/docs"
   "src/shared/output-styles"
   "src/shared/rules"
+  "src/harness"
+  "src/harness/runtime"
+  "src/harness/adapters"
+  "src/harness/workflows"
   "src/platform/claude"
   "src/platform/claude/hooks"
   "src/platform/codex"
+  "src/platform/copilot"
+  "src/platform/copilot/skills"
+  "src/platform/copilot/hooks"
   "src/platform/antigravity"
   "src/platform/antigravity/workflows"
   "src/mobile/ios/skills"
@@ -50,6 +57,9 @@ files=(
   "src/platform/antigravity/GEMINI.md"
   "bin/install.cjs"
   "bin/uninstall.cjs"
+  "bin/export-copilot-skill.cjs"
+  "bin/export-copilot-harness.cjs"
+  "src/harness/cli.cjs"
   "package.json"
 )
 
@@ -97,6 +107,7 @@ echo "✓ Package name: tpp-mobile-agentic-kit"
 # Verify bin entries
 grep -q '"tpp-mobile-agentic-kit-install"' package.json || { echo "FAIL: Install bin entry missing"; exit 1; }
 grep -q '"tpp-mobile-agentic-kit-uninstall"' package.json || { echo "FAIL: Uninstall bin entry missing"; exit 1; }
+grep -q '"agentic-harness"' package.json || { echo "FAIL: Harness bin entry missing"; exit 1; }
 echo "✓ Bin entries correct"
 
 echo ""

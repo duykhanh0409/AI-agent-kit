@@ -156,3 +156,13 @@ approval_policy = "never"
 model = "gpt-4o"
 sandbox_mode = "read-only"
 approval_policy = "never"
+
+[profiles.ai-red-teamer]
+model = "gpt-4o"
+sandbox_mode = "read-only"
+approval_policy = "never"
+
+[profiles.ai-safety-reviewer]
+model = "gpt-4o"
+sandbox_mode = "read-only"
+approval_policy = "never"

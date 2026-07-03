@@ -1,0 +1,10 @@
+{
+  "name": "redteam",
+  "description": "Assess an agentic workflow for prompt, context, tool, MCP, and output risks.",
+  "steps": [
+    { "id": "scope", "agent": "ai-red-teamer", "action": "map-threat-model", "risk": "read" },
+    { "id": "probe", "agent": "ai-red-teamer", "action": "generate-benign-probes", "risk": "read" },
+    { "id": "review", "agent": "ai-safety-reviewer", "action": "verify-controls", "risk": "read" },
+    { "id": "report", "agent": "ai-red-teamer", "action": "write-report", "risk": "write" }
+  ]
+}

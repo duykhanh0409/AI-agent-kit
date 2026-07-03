@@ -12,7 +12,12 @@
 ## Skills
 - **iOS**: xcode-build, ios-architecture, ios-testing, swift-patterns, swiftui-components, uikit-patterns, spm-management, cocoapods-management, core-data-realm, networking-layer, ios-security, accessibility, app-store-submission, fastlane-automation, ios-debugging
 - **Android**: android-architecture, android-testing, android-debugging, android-security, gradle-management, jetpack-compose-components, android-xml-layouts, google-play-submission, kotlin-patterns, room-database
-- **Shared**: brainstorm, skill-creator, ui-ux-pro-max
+- **Shared**: brainstorm, skill-creator, ui-ux-pro-max, ai-red-team
+
+## Agentic Assurance
+- Red team workflows: `/redteam`, `/redteam-agent`, `/redteam-prompt`, `/redteam-mcp`, `/redteam-report`
+- Risk policy: `$HOME/.claude/rules/agentic-risk-policy.md`
+- Harness runtime: `agentic-harness dry-run cook "task"` for local workflow dry-runs and audit artifacts
 
 ## Principles
 YAGNI, KISS, DRY. Keep files <200 lines. Use kebab-case for file names.

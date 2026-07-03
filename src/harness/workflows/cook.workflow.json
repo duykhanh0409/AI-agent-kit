@@ -1,0 +1,10 @@
+{
+  "name": "cook",
+  "description": "Plan, implement, test, and review a task through platform adapters.",
+  "steps": [
+    { "id": "scope", "agent": "planner", "action": "define-scope", "risk": "read" },
+    { "id": "implement", "agent": "developer", "action": "implement-plan", "risk": "write" },
+    { "id": "test", "agent": "tester", "action": "run-tests", "risk": "shell" },
+    { "id": "review", "agent": "code-reviewer", "action": "review-diff", "risk": "read" }
+  ]
+}
