@@ -6,9 +6,7 @@ test:
   stage: test
   image: node:18
   script:
-    - bash tests/test-hooks.sh
-    - bash tests/test-skills.sh
-    - bash tests/test-commands.sh
+    - npm test
 
 publish:
   stage: publish

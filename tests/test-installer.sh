@@ -1,34 +1,24 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
-echo "=== Testing Universal Installer ==="
+echo "=== Testing iOS Copilot Installer ==="
 
-# Test help
-echo ""
-echo "--- Testing --help flag ---"
-node bin/install.cjs --help | grep -q "Usage:" || { echo "FAIL: Help missing usage"; exit 1; }
-node bin/install.cjs --help | grep -q "platform" || { echo "FAIL: Help missing platform option"; exit 1; }
-echo "✓ Help output correct"
+node --check bin/install.cjs
+node --check bin/uninstall.cjs
 
-# Test installer script syntax
-echo ""
-echo "--- Testing installer syntax ---"
-node --check bin/install.cjs || { echo "FAIL: install.cjs has syntax errors"; exit 1; }
-echo "✓ install.cjs syntax valid"
+node bin/install.cjs --help | grep -q "iOS Copilot Kit Installer"
+node bin/uninstall.cjs --help | grep -q "iOS Copilot Kit Uninstaller"
 
-# Test uninstaller script syntax
-echo ""
-echo "--- Testing uninstaller syntax ---"
-node --check bin/uninstall.cjs || { echo "FAIL: uninstall.cjs has syntax errors"; exit 1; }
-echo "✓ uninstall.cjs syntax valid"
+tmpdir="$(mktemp -d)"
+node bin/install.cjs --target "$tmpdir" -y
 
-# Test uninstaller help
-echo ""
-echo "--- Testing uninstaller --help flag ---"
-node bin/uninstall.cjs --help | grep -q "Usage:" || { echo "FAIL: Uninstall help missing usage"; exit 1; }
-echo "✓ Uninstaller help output correct"
+test -f "$tmpdir/.github/copilot-instructions.md"
+test -f "$tmpdir/.github/prompts/cook.prompt.md"
+test -f "$tmpdir/.github/agents/ios-planner.agent.md"
+test -f "$tmpdir/.github/skills/xcode-build/SKILL.md"
+test -f "$tmpdir/.ios-copilot-kit.json"
 
-echo ""
-echo "=== Installer Tests Complete ==="
-echo "Note: Full install/uninstall tests require a clean environment."
-echo "Run manually with: node bin/install.cjs --ai-platform claude --platform both -y"
+node bin/uninstall.cjs --target "$tmpdir"
+test ! -f "$tmpdir/.ios-copilot-kit.json"
+
+echo "✓ Installer and uninstaller verified"

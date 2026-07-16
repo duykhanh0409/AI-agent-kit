@@ -1,9 +1,7 @@
 tests/
-.github/
 .gitlab-ci.yml
 *.log
 .DS_Store
 node_modules/
-PHASE-11-IMPLEMENTATION-SUMMARY.md
-phase-11-help-system-implementation-summary-report.md
-test-*.sh
+.ios-copilot-kit.json
+*.ios-copilot-backup
