@@ -2,7 +2,7 @@
 name: core-data-realm
 description: Persistence with Core Data or Realm. Use for data storage, relationships, migrations.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # Core Data & Realm Skill

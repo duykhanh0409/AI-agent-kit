@@ -2,7 +2,7 @@
 name: swiftui-components
 description: SwiftUI components, state, previews. Use for declarative UI, custom views, layouts.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # SwiftUI Components Skill

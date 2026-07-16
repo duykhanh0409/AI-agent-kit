@@ -2,7 +2,7 @@
 name: uikit-patterns
 description: UIKit patterns, Auto Layout, view lifecycle. Use for legacy code, complex layouts.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # UIKit Patterns Skill

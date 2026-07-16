@@ -2,7 +2,7 @@
 name: ios-security
 description: iOS security patterns. Use for Keychain, biometrics, encryption, certificate pinning.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # iOS Security Skill

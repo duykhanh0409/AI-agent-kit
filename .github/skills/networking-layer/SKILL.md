@@ -2,7 +2,7 @@
 name: networking-layer
 description: iOS networking patterns. Use for REST APIs, URLSession, error handling, retries.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # Networking Layer Skill

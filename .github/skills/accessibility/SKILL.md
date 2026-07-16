@@ -2,7 +2,7 @@
 name: accessibility
 description: iOS accessibility. Use for VoiceOver, Dynamic Type, color contrast, inclusive design.
 version: 1.0.0
-languages: swift
+languages: [swift]
 ---
 
 # Accessibility Skill

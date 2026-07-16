@@ -2,7 +2,7 @@
 name: app-store-submission
 description: App Store submission process. Use for uploads, metadata, screenshots, review guidelines.
 version: 1.0.0
-languages: all
+languages: [all]
 ---
 
 # App Store Submission Skill
