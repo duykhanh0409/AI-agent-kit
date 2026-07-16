@@ -3,6 +3,7 @@ name: "plan"
 description: "Create an iOS implementation plan with phase files."
 argument-hint: "[feature]"
 agent: "ios-planner"
+model: "Claude Opus"
 tools: ["search/codebase", "search/usages", "vscode/askQuestion"]
 ---
 
@@ -24,6 +25,7 @@ This prompt replaces the old `/plan` command.
 - Old `Task subagent_type="Explore"` -> scout with codebase search and focused reads.
 - Old `Task subagent_type="planner"` -> this prompt runs with the `ios-planner` custom agent.
 - Old active-plan hook -> write the selected plan path in the final answer; Copilot does not have the old Claude hook context.
+- Old `model: opus` planner agent -> this prompt explicitly uses `model: "Claude Opus"` for high-reasoning planning.
 
 ## Argument Handling
 

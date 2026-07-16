@@ -32,6 +32,7 @@ That workflow is still the core idea, but GitHub Copilot uses different customiz
 | `$ARGUMENTS` | `${input:name:placeholder}` |
 | `AskUserQuestion` | `vscode/askQuestion` or a direct chat question |
 | Claude hook context | explicit prompt instructions |
+| Claude `model: opus/sonnet/haiku` | Copilot `model` frontmatter |
 
 ## Requirements
 
@@ -141,6 +142,7 @@ name: "brainstorm"
 description: "Brainstorm iOS solutions before planning."
 argument-hint: "[topic/idea]"
 agent: "agent"
+model: "Claude Opus"
 tools: ["search/codebase", "search/usages", "vscode/askQuestion"]
 ---
 ```
@@ -150,6 +152,7 @@ Important differences from Claude Code:
 - Use `${input:topic:Question}` instead of `$ARGUMENTS`.
 - Use `vscode/askQuestion` instead of `AskUserQuestion`.
 - Use `agent`, `tools`, and custom agents instead of Claude `Task subagent_type`.
+- Use `model` in frontmatter to pin a task to a preferred Copilot model.
 - Do not rely on Claude hook-injected context.
 
 ### Custom Agents
@@ -167,13 +170,39 @@ They define role, tool access, and optional handoffs:
 name: "ios-planner"
 description: "Plans iOS features with architecture, phases, ownership boundaries, and validation gates."
 tools: ["search/codebase", "search/usages", "vscode/askQuestion"]
+model: ["Claude Opus", "Claude Sonnet"]
 handoffs:
   - label: "Cook Approved Plan"
     agent: "agent"
     prompt: "Run /cook for the approved plan and execute phases one by one."
     send: false
+    model: "Claude Sonnet"
 ---
 ```
+
+### Model Routing
+
+Copilot supports `model` in prompt and custom agent frontmatter. For custom agents, `model` can be a prioritized list; VS Code tries each model in order until an available model is found. Handoffs can also specify a `model` using a qualified name such as `Claude Sonnet`.
+
+This kit is Anthropic-first by default:
+
+| Workflow Area | Preferred Model | Why |
+| --- | --- | --- |
+| `/brainstorm` | `Claude Opus` | high-reasoning ideation and trade-off analysis |
+| `/plan` / `ios-planner` | `Claude Opus`, fallback `Claude Sonnet` | architecture and phase planning need deeper reasoning |
+| `/cook` / `ios-developer` | `Claude Sonnet`, fallback `Claude Haiku` | balanced coding quality, speed, and cost |
+| `ios-tester` | `Claude Haiku`, fallback `Claude Sonnet` | fast, cheaper test authoring and verification loops |
+| `/fix` / `ios-build-doctor` | `Claude Sonnet`, fallback `Claude Haiku` | strong debugging without defaulting to the most expensive model |
+| `/review` / `ios-reviewer` | `Claude Opus`, fallback `Claude Sonnet` | review benefits from deeper reasoning and risk detection |
+
+If your organization's Copilot model picker uses different display names, update the `model` values in:
+
+```text
+.github/prompts/*.prompt.md
+.github/agents/*.agent.md
+```
+
+Keep the routing intent the same: Opus for planning/review, Sonnet for coding/debugging, Haiku for cheaper test/support loops.
 
 ### Skills
 

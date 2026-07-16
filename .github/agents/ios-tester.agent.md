@@ -1,16 +1,19 @@
 ---
 name: "ios-tester"
 description: "Writes and runs XCTest/XCUITest coverage for iOS changes."
+model: ["Claude Haiku", "Claude Sonnet"]
 tools: ["search/codebase", "search/usages", "edit", "runCommands", "vscode/askQuestion"]
 handoffs:
   - label: "Fix Failures"
     agent: "ios-developer"
     prompt: "Fix the test/build failures while preserving the intended behavior."
     send: false
+    model: "Claude Sonnet"
   - label: "Review Tested Changes"
     agent: "ios-reviewer"
     prompt: "Review the tested changes and highlight remaining risk."
     send: false
+    model: "Claude Opus"
 ---
 
 # iOS Tester Agent

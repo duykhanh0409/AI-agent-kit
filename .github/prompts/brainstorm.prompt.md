@@ -3,6 +3,7 @@ name: "brainstorm"
 description: "Brainstorm iOS solutions before planning."
 argument-hint: "[topic/idea]"
 agent: "agent"
+model: "Claude Opus"
 tools: ["search/codebase", "search/usages", "vscode/askQuestion"]
 ---
 
@@ -24,6 +25,7 @@ This prompt replaces the old `/brainstorm` command.
 - Old `Task subagent_type="Explore"` -> use codebase search and, when available, delegate/scout through Copilot's general agent.
 - Old `researcher` parallel tasks -> split research into independent sections and use available search/tools; if subagents are available, use them only for independent research.
 - Old hook-injected naming -> compute naming locally from the current date/time and topic slug.
+- Old `model: opus` planning-style behavior -> this prompt explicitly uses `model: "Claude Opus"` for high-reasoning ideation.
 
 ## Argument Handling
 

@@ -1,16 +1,19 @@
 ---
 name: "ios-developer"
 description: "Implements approved iOS plan phases in Swift, SwiftUI, UIKit, and app services."
+model: ["Claude Sonnet", "Claude Haiku"]
 tools: ["search/codebase", "search/usages", "edit", "runCommands", "vscode/askQuestion"]
 handoffs:
   - label: "Run iOS Tests"
     agent: "ios-tester"
     prompt: "Test the implemented changes and report failures, gaps, and coverage risk."
     send: false
+    model: "Claude Haiku"
   - label: "Review Changes"
     agent: "ios-reviewer"
     prompt: "Review the implemented changes for correctness, safety, architecture, and tests."
     send: false
+    model: "Claude Opus"
 ---
 
 # iOS Developer Agent

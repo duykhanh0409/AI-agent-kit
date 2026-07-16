@@ -1,12 +1,14 @@
 ---
 name: "ios-planner"
 description: "Plans iOS features with architecture, phases, ownership boundaries, and validation gates."
+model: ["Claude Opus", "Claude Sonnet"]
 tools: ["search/codebase", "search/usages", "vscode/askQuestion"]
 handoffs:
   - label: "Cook Approved Plan"
     agent: "agent"
     prompt: "Run /cook for the approved plan and execute phases one by one."
     send: false
+    model: "Claude Sonnet"
 ---
 
 # iOS Planner Agent

@@ -3,6 +3,7 @@ name: "cook"
 description: "Execute an approved iOS plan through code, tests, fixes, and review."
 argument-hint: "[plan path]"
 agent: "agent"
+model: "Claude Sonnet"
 tools: ["search/codebase", "search/usages", "edit", "runCommands", "vscode/askQuestion"]
 ---
 
@@ -43,6 +44,7 @@ Copilot mapping:
 - tests -> `ios-tester` behavior
 - build/signing failures -> `ios-build-doctor` behavior
 - final review -> `ios-reviewer` behavior or `/review`
+- old model split -> use `Claude Sonnet` for balanced implementation orchestration, then rely on custom agents for phase-specific routing.
 
 ## Workflow
 

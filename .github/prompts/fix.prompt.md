@@ -3,6 +3,7 @@ name: "fix"
 description: "Diagnose and fix an iOS bug, crash, build error, test failure, or CI issue."
 argument-hint: "[issue description]"
 agent: "ios-build-doctor"
+model: "Claude Sonnet"
 tools: ["search/codebase", "search/usages", "edit", "runCommands", "vscode/askQuestion"]
 ---
 

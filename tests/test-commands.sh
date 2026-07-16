@@ -11,6 +11,7 @@ for prompt in "${prompts[@]}"; do
   grep -q "^name: \"$prompt\"" "$file" || { echo "FAIL: $file missing matching name"; exit 1; }
   grep -q "^description:" "$file" || { echo "FAIL: $file missing description"; exit 1; }
   grep -q "^agent:" "$file" || { echo "FAIL: $file missing agent"; exit 1; }
+  grep -q "^model:" "$file" || { echo "FAIL: $file missing model routing"; exit 1; }
   echo "  ✓ /$prompt"
 done
 

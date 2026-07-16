@@ -3,6 +3,7 @@ name: "review"
 description: "Review iOS changes for correctness, safety, tests, and maintainability."
 argument-hint: "[branch, diff, or files]"
 agent: "ios-reviewer"
+model: "Claude Opus"
 tools: ["search/codebase", "search/usages", "runCommands"]
 ---
 

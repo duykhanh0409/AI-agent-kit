@@ -1,12 +1,14 @@
 ---
 name: "ios-build-doctor"
 description: "Diagnoses and fixes Xcode build, signing, dependency, SwiftLint, and CI failures."
+model: ["Claude Sonnet", "Claude Haiku"]
 tools: ["search/codebase", "search/usages", "edit", "runCommands", "vscode/askQuestion"]
 handoffs:
   - label: "Review Build Fix"
     agent: "ios-reviewer"
     prompt: "Review the build/signing/dependency fix for side effects and remaining risk."
     send: false
+    model: "Claude Opus"
 ---
 
 # iOS Build Doctor Agent
