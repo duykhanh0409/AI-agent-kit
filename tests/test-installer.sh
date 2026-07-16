@@ -12,6 +12,7 @@ node bin/uninstall.cjs --help | grep -q "iOS Copilot Kit Uninstaller"
 tmpdir="$(mktemp -d)"
 node bin/install.cjs --target "$tmpdir" -y
 
+test -f "$tmpdir/AGENTS.md"
 test -f "$tmpdir/.github/copilot-instructions.md"
 test -f "$tmpdir/.github/prompts/cook.prompt.md"
 test -f "$tmpdir/.github/agents/ios-planner.agent.md"

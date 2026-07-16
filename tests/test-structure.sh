@@ -33,6 +33,7 @@ files=(
   "bin/uninstall.cjs"
   "package.json"
   "README.md"
+  "AGENTS.md"
 )
 
 for file in "${files[@]}"; do

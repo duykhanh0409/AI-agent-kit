@@ -58,6 +58,7 @@ Options:
   --help, -h     Show this help.
 
 What gets installed:
+  AGENTS.md
   .github/copilot-instructions.md
   .github/instructions/*.instructions.md
   .github/prompts/*.prompt.md
@@ -136,6 +137,13 @@ function main() {
   const installed = [];
 
   log(`Installing GitHub Copilot iOS customizations to ${targetRoot}`);
+
+  copyPath(
+    path.join(KIT_ROOT, 'AGENTS.md'),
+    path.join(targetRoot, 'AGENTS.md'),
+    targetRoot,
+    installed
+  );
 
   copyPath(
     path.join(SOURCE_GITHUB, 'copilot-instructions.md'),

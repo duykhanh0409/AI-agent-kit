@@ -4,6 +4,7 @@ GitHub Copilot customization kit for iOS teams using VS Code.
 
 This repository packages the team's iOS development workflow as Copilot-native customizations:
 
+- AI governance rules
 - project instructions
 - scoped instructions
 - slash-command prompt files
@@ -12,6 +13,8 @@ This repository packages the team's iOS development workflow as Copilot-native c
 - installer/uninstaller scripts
 
 It is intentionally **iOS-only**. Android, Claude Code, Codex CLI, and Antigravity content from the previous multi-platform kit has been removed from the active structure.
+
+The kit also carries a selectable company policy layer. It keeps the old workflow rhythm, but guides Copilot toward the team's current iOS architecture: Clean MVVM + Router + DI Container, protocol-backed UseCases/Repositories, explicit navigation through Router, and app-specific security/testing guardrails.
 
 ## Why This Exists
 
@@ -34,6 +37,36 @@ That workflow is still the core idea, but GitHub Copilot uses different customiz
 | Claude hook context | explicit prompt instructions |
 | Claude `model: opus/sonnet/haiku` | Copilot `model` frontmatter |
 
+## Company Rule Layer
+
+When this kit is installed into a company iOS app, Copilot should follow the app's current team rules before generic iOS advice.
+
+The selected baseline is:
+
+```text
+View / ViewController
+  -> ViewModel
+  -> UseCase
+  -> Repository
+  -> DataSource
+
+Router owns navigation.
+DI Container assembles concrete dependencies.
+```
+
+Key rules encoded in the kit:
+
+- View/ViewController handles UI setup, layout, state observation, user-action forwarding, and alerts only.
+- View/ViewController should not contain business logic, direct API calls, `Singleton.*` access, or direct navigation for screen transitions.
+- ViewModel is `@MainActor`, calls UseCases only, emits one-way `AsyncStream<Output>` events, and does not store Router references.
+- UseCases are protocol-backed and have one responsibility.
+- Repositories are protocol-backed, stateless where possible, and map response data into domain entities.
+- Router owns navigation through a route handler such as `handle(_ route:)`.
+- DI Container is the normal place for concrete dependency assembly.
+- API specs, Figma/design specs, ADRs, PR templates, CODEOWNERS, and existing feature folders are treated as source of truth when present.
+
+The rules are deliberately written as reusable company guidance, not copied verbatim from a single app. If the target repository has more specific docs, keep those docs as the authority and adjust this kit during install/review.
+
 ## Requirements
 
 - VS Code
@@ -50,6 +83,7 @@ That workflow is still the core idea, but GitHub Copilot uses different customiz
 
 ```text
 ios-copilot-kit/
+├── AGENTS.md
 ├── .github/
 │   ├── copilot-instructions.md
 │   ├── instructions/
@@ -106,6 +140,7 @@ ios-copilot-kit/
 
 | Layer | Location | Loaded By | Purpose |
 | --- | --- | --- | --- |
+| AI governance | `AGENTS.md` | Copilot/custom agents that read repo guidance | Top-level company/team guardrails and restricted changes |
 | Always-on instructions | `.github/copilot-instructions.md` | Copilot automatically | Baseline iOS workflow, safety rules, delivery bar |
 | Scoped instructions | `.github/instructions/*.instructions.md` | Copilot based on `applyTo` | Swift, testing, and planning rules |
 | Prompt files | `.github/prompts/*.prompt.md` | Slash commands in Copilot Chat | Repeatable workflows like `/brainstorm`, `/plan`, `/cook` |
@@ -242,17 +277,19 @@ Use this when building a new feature or making a meaningful product/architecture
 /plan <feature>
   -> create plans/{YYMMDD-HHMM-slug}/plan.md
   -> create phase-XX-*.md files
+  -> verify app/company rules, ADRs, API specs, and design specs
   -> define ownership boundaries
   -> define validation strategy
 
 /cook <plan-path>
   -> read approved plan
+  -> preserve Clean MVVM + Router + DI boundaries
   -> implement phase by phase
   -> build/test/fix loop
   -> final review
 
 /review <diff or branch>
-  -> inspect correctness, safety, architecture, tests, accessibility
+  -> inspect correctness, company architecture, safety, tests, accessibility
 ```
 
 ### Bug Flow
@@ -365,6 +402,7 @@ node bin/install.cjs --target /path/to/YourIOSApp -y
 The installer copies:
 
 ```text
+AGENTS.md
 .github/copilot-instructions.md
 .github/instructions/*
 .github/prompts/*
@@ -436,6 +474,7 @@ npm run test:installer
 
 The test suite validates:
 
+- `AGENTS.md` governance file exists
 - required `.github` directories exist
 - all prompt files exist and have matching names
 - all custom agents exist and have required metadata
@@ -473,6 +512,7 @@ The test suite validates:
 ## Design Principles
 
 - iOS-only by default.
+- Company architecture and repo-specific rules beat generic iOS advice.
 - Keep workflow explicit and reviewable.
 - Preserve the old `brainstorm -> plan -> cook -> review` rhythm.
 - Prefer Copilot-native syntax over compatibility shims.
