@@ -2,7 +2,7 @@
 name: "review-codebase-parallel"
 description: "⚡⚡⚡ Review codebase with parallel agents"
 agent: "Code Reviewer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # review-codebase-parallel

@@ -2,7 +2,7 @@
 name: "docs-init"
 description: "⚡⚡⚡⚡ Initialize project docs structure"
 agent: "Harness Coordinator"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'edit']
 ---
 
 # docs-init

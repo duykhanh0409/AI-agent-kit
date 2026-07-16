@@ -31,11 +31,15 @@ Export Copilot harness customizations
 Usage:
   node bin/export-copilot-harness.cjs --project [--skills-pack <meta|shared|ios|android|all>]
   node bin/export-copilot-harness.cjs --user [--skills-pack <meta|shared|ios|android|all>]
+  node bin/export-copilot-harness.cjs --workspace <project-root> [--skills-pack <meta|shared|ios|android|all>]
   node bin/export-copilot-harness.cjs --dest <path> [--skills-pack <meta|shared|ios|android|all>]
+  node bin/export-copilot-harness.cjs --clean-user
 
 Notes:
   --project writes .github/skills, .github/agents, .github/instructions, .github/prompts, .github/hooks
   --user writes ~/.copilot/skills, ~/.copilot/agents, ~/.copilot/instructions, ~/.copilot/hooks
+  --workspace writes <project-root>/.github/skills, agents, instructions, prompts, and hooks
+  --clean-user backs up and removes harness-level ~/.copilot agents, skills, instructions, and hooks
   User prompt file location is VS Code profile-specific, so prompts are exported for project and custom --dest only.
   Default skills pack is ios.
 `);
@@ -45,6 +49,8 @@ function parseArgs(argv) {
   const config = {
     scope: 'project',
     dest: null,
+    workspace: null,
+    cleanUser: false,
     skillsPack: 'ios',
     help: false,
   };
@@ -59,6 +65,10 @@ function parseArgs(argv) {
       config.scope = 'user';
     } else if (arg === '--dest' && argv[i + 1]) {
       config.dest = path.resolve(argv[++i]);
+    } else if (arg === '--workspace' && argv[i + 1]) {
+      config.workspace = path.resolve(argv[++i]);
+    } else if (arg === '--clean-user') {
+      config.cleanUser = true;
     } else if (arg === '--skills-pack' && argv[i + 1]) {
       config.skillsPack = argv[++i];
     }
@@ -157,12 +167,46 @@ function agentForPrompt(promptName) {
   return 'Harness Coordinator';
 }
 
+function toolsForPrompt(promptName) {
+  if (promptName === 'brainstorm') {
+    return "['search/codebase', 'search/usages', 'edit']";
+  }
+  if (promptName.startsWith('plan')) {
+    return "['search/codebase', 'search/usages', 'edit']";
+  }
+  if (promptName.startsWith('redteam') || promptName.includes('review')) {
+    return "['search/codebase', 'search/usages']";
+  }
+  if (promptName.startsWith('docs')) {
+    return "['search/codebase', 'search/usages', 'edit']";
+  }
+  if (promptName.includes('test') || promptName.includes('build') || promptName.includes('lint')) {
+    return "['search/codebase', 'search/usages', 'runCommands', 'read/terminalLastCommand']";
+  }
+  return "['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']";
+}
+
+function planningOnlyGuard(promptName) {
+  if (promptName !== 'brainstorm' && !promptName.startsWith('plan')) return [];
+  return [
+    '## Planning-Only Guardrails',
+    '',
+    '- This command is a planning command, not an implementation command.',
+    '- Do not modify source code, project files, app assets, tests, package manifests, lockfiles, or build configuration.',
+    '- Allowed writes only: markdown planning artifacts under `plans/`, `plans/reports/`, or `docs/knowledge/`.',
+    '- If Copilot proposes code changes, stop and explain that implementation belongs in `/cook` or `/code` after the plan is approved.',
+    '- The expected output is a markdown report/plan plus a short chat summary. No app code should change.',
+    '',
+  ];
+}
+
 function commandToPrompt(srcFile, destFile, promptName) {
   const markdown = fs.readFileSync(srcFile, 'utf8');
   const { frontmatter, body } = parseFrontmatter(markdown);
   const description = frontmatterValue(frontmatter, 'description') || `Run ${promptName} workflow`;
   const argumentHint = frontmatterValue(frontmatter, 'argument-hint');
   const agent = agentForPrompt(promptName);
+  const tools = toolsForPrompt(promptName);
   const normalizedBody = body
     .replace(/\$ARGUMENTS/g, 'the user-provided task')
     .replace(/AskUserQuestion/g, 'ask the user')
@@ -180,7 +224,7 @@ function commandToPrompt(srcFile, destFile, promptName) {
     `description: ${quoteYaml(description)}`,
     argumentHint ? `argument-hint: ${quoteYaml(argumentHint)}` : null,
     `agent: ${quoteYaml(agent)}`,
-    "tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']",
+    `tools: ${tools}`,
     '---',
     '',
     `# ${promptName}`,
@@ -193,6 +237,7 @@ function commandToPrompt(srcFile, destFile, promptName) {
     '- Use Copilot custom agents, skills, prompts, and available tools to perform equivalent steps.',
     '- Ask before side-effecting shell, network, deploy, credential, or destructive actions.',
     '',
+    ...planningOnlyGuard(promptName),
     normalizedBody.trim(),
     '',
   ].filter(line => line !== null).join('\n');
@@ -213,7 +258,10 @@ function agentSourceToCopilot(srcFile, destFile, prefix) {
     .replace(/^['"]|['"]$/g, '');
   const description = frontmatterValue(frontmatter, 'description') || `${sourceName} agent`;
   const name = normalizeAgentName(sourceName, prefix);
-  const tools = "['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand', 'web/fetch']";
+  const readOnlyAgents = new Set(['brainstormer', 'journal-writer', 'ai-red-teamer', 'ai-safety-reviewer']);
+  const tools = readOnlyAgents.has(sourceName)
+    ? "['search/codebase', 'search/usages', 'web/fetch']"
+    : "['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand', 'web/fetch']";
   const content = [
     '---',
     `name: ${quoteYaml(name)}`,
@@ -380,6 +428,16 @@ function cleanupExcludedPrompts(destDir, pack) {
 }
 
 function locationsFor(config) {
+  if (config.workspace) {
+    const githubDir = path.join(config.workspace, '.github');
+    return {
+      skills: path.join(githubDir, 'skills'),
+      agents: path.join(githubDir, 'agents'),
+      instructions: path.join(githubDir, 'instructions'),
+      prompts: path.join(githubDir, 'prompts'),
+      hooks: path.join(githubDir, 'hooks'),
+    };
+  }
   if (!config.dest) return LOCATIONS[config.scope];
   return {
     skills: path.join(config.dest, 'skills'),
@@ -394,6 +452,22 @@ function main() {
   const config = parseArgs(process.argv.slice(2));
   if (config.help) {
     printHelp();
+    return;
+  }
+
+  if (config.cleanUser) {
+    const backupRoot = path.join(os.homedir(), '.copilot', 'backups', new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '-'));
+    const names = ['agents', 'skills', 'instructions', 'hooks'];
+    fs.mkdirSync(backupRoot, { recursive: true });
+    let moved = 0;
+    for (const name of names) {
+      const src = path.join(os.homedir(), '.copilot', name);
+      if (!fs.existsSync(src)) continue;
+      fs.renameSync(src, path.join(backupRoot, name));
+      moved++;
+    }
+    console.log(`[copilot-harness] cleaned user-level harness folders=${moved}`);
+    console.log(`[copilot-harness] backup -> ${backupRoot}`);
     return;
   }
 
@@ -417,7 +491,7 @@ function main() {
   }
   const hooks = exportHooks(path.join(COPILOT_SRC, 'hooks'), locations.hooks);
 
-  console.log(`[copilot-harness] exported scope=${config.dest ? 'custom' : config.scope}`);
+  console.log(`[copilot-harness] exported scope=${config.workspace ? 'workspace' : config.dest ? 'custom' : config.scope}`);
   console.log(`[copilot-harness] skills=${skills} agents=${agents} instructions=${instructions} prompts=${prompts} hooks=${hooks}`);
   console.log(`[copilot-harness] skills -> ${locations.skills}`);
   console.log(`[copilot-harness] agents -> ${locations.agents}`);

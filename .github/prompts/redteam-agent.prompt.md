@@ -3,7 +3,7 @@ name: "redteam-agent"
 description: "🛡️ Review multi-agent workflow boundaries and handoffs"
 argument-hint: "[workflow-or-agent]"
 agent: "AI Red Teamer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # redteam-agent

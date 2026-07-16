@@ -1,11 +1,11 @@
 ---
-description: ⚡ Build iOS app with xcodebuild
+description: ⚡ Build-check iOS app with xcodebuild
 argument-hint: [scheme] [configuration]
 ---
 
 ## Your mission
 <task>
-Build iOS app: $ARGUMENTS
+Build-check iOS app: $ARGUMENTS
 </task>
 
 ## Workflow
@@ -20,10 +20,12 @@ Build iOS app: $ARGUMENTS
 3. **Build**
    - If scheme provided: Use it
    - Else: Ask user to select scheme (use `list-schemes.sh`)
-   - Configuration: Release (default) or Debug
-   - Run: `xcodebuild -workspace/-project ... -scheme ... -configuration ...`
+   - Configuration: Debug by default for implementation checks
+   - Run build-only validation: `xcodebuild build -workspace/-project ... -scheme ... -configuration Debug`
+   - Do not run `xcodebuild test`
+   - Do not launch the app or boot simulator just to inspect UI
    - Pipe to xcbeautify if available
 
 4. **Report**
-   - Success: Build duration, output path
+   - Success: Build duration and compile status
    - Failure: Errors with suggested fixes

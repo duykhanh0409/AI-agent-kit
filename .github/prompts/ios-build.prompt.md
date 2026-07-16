@@ -1,9 +1,9 @@
 ---
 name: "ios-build"
-description: "⚡ Build iOS app with xcodebuild"
+description: "⚡ Build-check iOS app with xcodebuild"
 argument-hint: "[scheme] [configuration]"
 agent: "iOS Xcode Build Signing And Dependency Troubleshooting"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'runCommands', 'read/terminalLastCommand']
 ---
 
 # ios-build
@@ -18,7 +18,7 @@ tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/termina
 
 ## Your mission
 <task>
-Build iOS app: the user-provided task
+Build-check iOS app: the user-provided task
 </task>
 
 ## Workflow
@@ -33,10 +33,12 @@ Build iOS app: the user-provided task
 3. **Build**
    - If scheme provided: Use it
    - Else: Ask user to select scheme (use `list-schemes.sh`)
-   - Configuration: Release (default) or Debug
-   - Run: `xcodebuild -workspace/-project ... -scheme ... -configuration ...`
+   - Configuration: Debug by default for implementation checks
+   - Run build-only validation: `xcodebuild build -workspace/-project ... -scheme ... -configuration Debug`
+   - Do not run `xcodebuild test`
+   - Do not launch the app or boot simulator just to inspect UI
    - Pipe to xcbeautify if available
 
 4. **Report**
-   - Success: Build duration, output path
+   - Success: Build duration and compile status
    - Failure: Errors with suggested fixes

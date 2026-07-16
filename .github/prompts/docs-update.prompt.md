@@ -2,7 +2,7 @@
 name: "docs-update"
 description: "⚡⚡⚡ Update project documentation"
 agent: "Harness Coordinator"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'edit']
 ---
 
 # docs-update

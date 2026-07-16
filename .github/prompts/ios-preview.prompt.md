@@ -3,7 +3,7 @@ name: "ios-preview"
 description: "⚡ Generate SwiftUI preview for view"
 argument-hint: "[view name]"
 agent: "Code Reviewer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # ios-preview

@@ -2,7 +2,7 @@
 name: "review-codebase"
 description: "⚡⚡⚡ Review entire codebase"
 agent: "Code Reviewer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # review-codebase

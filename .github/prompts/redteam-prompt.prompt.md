@@ -3,7 +3,7 @@ name: "redteam-prompt"
 description: "🛡️ Scan prompts, docs, plans, and logs for instruction-injection risk"
 argument-hint: "[path-or-scope]"
 agent: "AI Red Teamer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # redteam-prompt

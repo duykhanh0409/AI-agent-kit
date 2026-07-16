@@ -3,7 +3,7 @@ name: "code-no-test"
 description: "⚡ Code without running tests (prototyping)"
 argument-hint: "[task]"
 agent: "Developer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'runCommands', 'read/terminalLastCommand']
 ---
 
 # code-no-test

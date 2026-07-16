@@ -23,6 +23,7 @@ Brainstorm: $ARGUMENTS
 - Use Task tool with `subagent_type="Explore"` (model: haiku) to gather context:
   - Read `./docs/` for project context (architecture, code standards, roadmap)
   - Identify relevant existing code, patterns, constraints
+  - Identify app entry points, current UI stack, networking layer, state management, and build/test constraints when relevant
   - Keep it focused — only what's relevant to the brainstorm topic
 - Summarize findings
 
@@ -40,12 +41,14 @@ Brainstorm: $ARGUMENTS
 - If no research needed (well-understood topic), proceed with your expertise
 
 ### Step 5: Debate options
-- List 2-4 viable approaches
+- List at least 3 viable architecture/workflow approaches
 - For each option evaluate:
   - **Pros**: Benefits, strengths
   - **Cons**: Drawbacks, risks
   - **Effort**: Low / Medium / High
   - **Complexity**: Low / Medium / High
+  - **File/module implications**
+  - **Runtime/build-time risks**
 - Create comparison table
 - Recommend best approach with rationale
 
@@ -61,47 +64,45 @@ Brainstorm: $ARGUMENTS
 
 ### Step 7: Save report
 - Write brainstorm report using the Write tool to the path from Step 1
-- Use this format:
+- Use the Brainstormer agent's Brainstorm Report Template literally.
+- The report must include executive summary, goals, non-goals, assumptions, constraints, existing project context, functional/non-functional requirements, 3+ architecture workflow candidates with text diagrams, decision matrix, recommended approach, fallback approach, proposed architecture overview, proposed file/module direction, implementation strategy preview, validation strategy, open questions, and next step.
+- Do not use the short report format. Do not implement source code.
+- Minimum quality bar: if a human cannot choose between approaches from the report, the report is not complete.
+
+Reference shape:
 
 ```markdown
 # Brainstorm: {Topic}
 
 **Date:** {ISO date}
-**Status:** Agreed
-**Decision:** Proceed
+**Status:** Draft
+**Decision:** Pending
 
-## Problem
-{Clear problem statement}
+## Executive Summary
+...
 
-## Options Evaluated
-### Option A: {Name}
-**Pros:** ...
-**Cons:** ...
+## Existing Project Context
+| Area | Findings | Implication |
+|------|----------|-------------|
 
-### Option B: {Name}
-**Pros:** ...
-**Cons:** ...
+## Architecture Workflow Candidates
+### Candidate A: {Name}
+```text
+...
+```
 
-## Agreed Approach
-{Chosen option + rationale}
+## Decision Matrix
+| Criteria | Candidate A | Candidate B | Candidate C |
+|----------|-------------|-------------|-------------|
 
-## Phases
-- Phase 1: ...
-- Phase 2: ...
+## Recommended Approach
+...
 
-## Breaking Changes
-{If any, otherwise "None"}
-
-## Risks
-| Risk | Mitigation |
-|------|------------|
-| ... | ... |
-
-## Success Criteria
-- [ ] ...
+## Implementation Strategy Preview
+### Chunk 1: ...
 
 ## Next Step
-Proceed to `/plan {topic}` to create implementation plan.
+Proceed to `/plan {topic}` after approach confirmation.
 ```
 
 ### Step 8: Transition

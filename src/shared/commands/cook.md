@@ -1,5 +1,5 @@
 ---
-description: ⚡ End-to-end: plan → code → test → review
+description: ⚡ End-to-end: plan → code → build-check → optional test → review
 argument-hint: [task]
 ---
 
@@ -13,6 +13,7 @@ Implement feature end-to-end: $ARGUMENTS
 1. **Plan** → Delegate to `planner` agent
 2. **Review plan** → User approval required
 3. **Code** → Delegate to `developer` agent
-4. **Test** → Delegate to `tester` agent
-5. **Review** → Delegate to `code-reviewer` agent
-6. **Report** → Summary of all phases
+4. **Build check** → Run compile-only validation when practical (`xcodebuild build`, `swift build`, or equivalent)
+5. **Optional test** → Ask user before running test suites or creating test files
+6. **Review** → Delegate to `code-reviewer` agent
+7. **Report** → Summary of changed files, build-check result, skipped tests, and residual risk

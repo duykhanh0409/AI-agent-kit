@@ -57,6 +57,7 @@ tpp-mobile-agentic-kit-install --all --platform both -y
 ## Documentation
 
 Complete documentation available in `./docs/`:
+- **copilot-usage.md** - VS Code/Copilot commands, agents, skills, hooks, and recommended iOS workflows
 - **project-overview-pdr.md** - Product requirements and architecture
 - **project-roadmap.md** - Release roadmap and milestones
 - **deployment-guide.md** - Installation, configuration, troubleshooting

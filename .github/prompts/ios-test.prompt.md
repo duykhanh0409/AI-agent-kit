@@ -3,7 +3,7 @@ name: "ios-test"
 description: "⚡ Run iOS tests with XCTest"
 argument-hint: "[scheme] [destination]"
 agent: "Tester"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'runCommands', 'read/terminalLastCommand']
 ---
 
 # ios-test

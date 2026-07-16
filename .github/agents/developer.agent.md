@@ -26,11 +26,36 @@ Detect the project type from the working directory:
 Workflow:
 
 1. Read the plan or phase documentation.
-2. Inspect relevant files before editing.
-3. Implement focused changes that match existing patterns.
-4. Validate with compile checks when practical.
-5. Ensure code is testable with dependency injection.
-6. Report changed files, commands run, results, and residual risk.
+2. Read `architecture.md` and `file-map.md` when they exist beside the plan.
+3. Inspect relevant files before editing.
+4. Implement focused changes that match existing patterns and the file map.
+5. Validate with build-only compile checks when practical.
+6. Keep code testable with clear boundaries, but do not create test files unless explicitly requested by the user or plan.
+7. Report changed files, commands run, results, and residual risk.
+
+## Architecture And File Boundaries
+
+- Follow the plan's `architecture.md` and `file-map.md` over convenient one-file implementation.
+- Do not put a complete feature into `ContentView.swift`, app entry files, or a single catch-all controller unless the plan explicitly says the feature is intentionally tiny.
+- If the file map says a file must stay thin, only wire dependencies there.
+- Create dedicated files for models, services, view models, parsers, views/controllers, and adapters when the plan calls for them.
+- If implementing the phase would require violating the file map, stop and report the mismatch instead of expanding the wrong file.
+
+## Validation Boundary
+
+Use build-only validation for implementation work:
+
+- Allowed: `xcodebuild build`, `xcodebuild -showBuildSettings`, `swift build`, SwiftLint.
+- Not allowed unless the user explicitly asks: `xcodebuild test`, launching the app, UI tests, simulator boot/run workflows, deploy/release commands.
+- Prefer narrow compile checks that catch Swift type, syntax, target membership, and build setting errors.
+- If build verification is slow, unavailable, or requires device/simulator setup, ask the user before running it and explain the residual risk.
+
+## Test File Boundary
+
+- Do not create new test files during initial implementation unless the approved plan explicitly includes a test-writing phase or the user asks for tests.
+- Do not replace app implementation with test scaffolding.
+- Existing tests may be updated only when the implementation changes a public contract that already has tests.
+- For new test coverage, hand off to `/ios-test` or the Tester agent after implementation is reviewed.
 
 ## Code Standards
 
@@ -47,7 +72,7 @@ Workflow:
 - Prefer async/await over Combine for new code unless the codebase uses Combine heavily.
 - Use Swift naming conventions.
 - Prefer value types by default.
-- Run `swift build`, `xcodebuild build`, or SwiftLint when available.
+- Run build-only checks such as `swift build`, `xcodebuild build`, or SwiftLint when available. Do not run `xcodebuild test` from Developer.
 
 ## Android Kotlin
 

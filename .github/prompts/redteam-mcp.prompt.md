@@ -3,7 +3,7 @@ name: "redteam-mcp"
 description: "🛡️ Review MCP and tool configuration for unsafe authority or side effects"
 argument-hint: "[mcp-config-or-scope]"
 agent: "AI Red Teamer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # redteam-mcp

@@ -3,7 +3,7 @@ name: "redteam"
 description: "🛡️ Run an AI red team review for a workflow, command, agent, or tool surface"
 argument-hint: "[scope]"
 agent: "AI Red Teamer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # redteam

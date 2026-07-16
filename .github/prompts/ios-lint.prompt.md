@@ -3,7 +3,7 @@ name: "ios-lint"
 description: "⚡ Run SwiftLint on Swift code"
 argument-hint: "[--fix] [path]"
 agent: "Harness Coordinator"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'runCommands', 'read/terminalLastCommand']
 ---
 
 # ios-lint

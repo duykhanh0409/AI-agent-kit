@@ -3,7 +3,7 @@ name: "brainstorm"
 description: "⚡⚡ Brainstorm solutions before planning"
 argument-hint: "[topic/idea]"
 agent: "Brainstormer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages', 'edit']
 ---
 
 # brainstorm
@@ -15,6 +15,14 @@ tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/termina
 - Treat Claude-specific tool names as intent, not literal APIs.
 - Use Copilot custom agents, skills, prompts, and available tools to perform equivalent steps.
 - Ask before side-effecting shell, network, deploy, credential, or destructive actions.
+
+## Planning-Only Guardrails
+
+- This command is a planning command, not an implementation command.
+- Do not modify source code, project files, app assets, tests, package manifests, lockfiles, or build configuration.
+- Allowed writes only: markdown planning artifacts under `plans/`, `plans/reports/`, or `docs/knowledge/`.
+- If Copilot proposes code changes, stop and explain that implementation belongs in `/cook` or `/code` after the plan is approved.
+- The expected output is a markdown report/plan plus a short chat summary. No app code should change.
 
 ## Your mission
 <task>
@@ -36,6 +44,7 @@ Brainstorm: the user-provided task
 - Use the `Explore` agent or an equivalent Copilot custom agent (model: haiku) to gather context:
   - Read `./docs/` for project context (architecture, code standards, roadmap)
   - Identify relevant existing code, patterns, constraints
+  - Identify app entry points, current UI stack, networking layer, state management, and build/test constraints when relevant
   - Keep it focused — only what's relevant to the brainstorm topic
 - Summarize findings
 
@@ -53,12 +62,14 @@ Brainstorm: the user-provided task
 - If no research needed (well-understood topic), proceed with your expertise
 
 ### Step 5: Debate options
-- List 2-4 viable approaches
+- List at least 3 viable architecture/workflow approaches
 - For each option evaluate:
   - **Pros**: Benefits, strengths
   - **Cons**: Drawbacks, risks
   - **Effort**: Low / Medium / High
   - **Complexity**: Low / Medium / High
+  - **File/module implications**
+  - **Runtime/build-time risks**
 - Create comparison table
 - Recommend best approach with rationale
 
@@ -74,47 +85,45 @@ Brainstorm: the user-provided task
 
 ### Step 7: Save report
 - Write brainstorm report using the file editing tools to the path from Step 1
-- Use this format:
+- Use the Brainstormer agent's Brainstorm Report Template literally.
+- The report must include executive summary, goals, non-goals, assumptions, constraints, existing project context, functional/non-functional requirements, 3+ architecture workflow candidates with text diagrams, decision matrix, recommended approach, fallback approach, proposed architecture overview, proposed file/module direction, implementation strategy preview, validation strategy, open questions, and next step.
+- Do not use the short report format. Do not implement source code.
+- Minimum quality bar: if a human cannot choose between approaches from the report, the report is not complete.
+
+Reference shape:
 
 ```markdown
 # Brainstorm: {Topic}
 
 **Date:** {ISO date}
-**Status:** Agreed
-**Decision:** Proceed
+**Status:** Draft
+**Decision:** Pending
 
-## Problem
-{Clear problem statement}
+## Executive Summary
+...
 
-## Options Evaluated
-### Option A: {Name}
-**Pros:** ...
-**Cons:** ...
+## Existing Project Context
+| Area | Findings | Implication |
+|------|----------|-------------|
 
-### Option B: {Name}
-**Pros:** ...
-**Cons:** ...
+## Architecture Workflow Candidates
+### Candidate A: {Name}
+```text
+...
+```
 
-## Agreed Approach
-{Chosen option + rationale}
+## Decision Matrix
+| Criteria | Candidate A | Candidate B | Candidate C |
+|----------|-------------|-------------|-------------|
 
-## Phases
-- Phase 1: ...
-- Phase 2: ...
+## Recommended Approach
+...
 
-## Breaking Changes
-{If any, otherwise "None"}
-
-## Risks
-| Risk | Mitigation |
-|------|------------|
-| ... | ... |
-
-## Success Criteria
-- [ ] ...
+## Implementation Strategy Preview
+### Chunk 1: ...
 
 ## Next Step
-Proceed to `/plan {topic}` to create implementation plan.
+Proceed to `/plan {topic}` after approach confirmation.
 ```
 
 ### Step 8: Transition

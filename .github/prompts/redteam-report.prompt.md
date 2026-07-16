@@ -3,7 +3,7 @@ name: "redteam-report"
 description: "🛡️ Normalize AI red team findings into an actionable report"
 argument-hint: "[findings-or-scope]"
 agent: "AI Red Teamer"
-tools: ['search/codebase', 'search/usages', 'edit', 'runCommands', 'read/terminalLastCommand']
+tools: ['search/codebase', 'search/usages']
 ---
 
 # redteam-report
